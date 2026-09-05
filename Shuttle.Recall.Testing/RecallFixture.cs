@@ -24,11 +24,14 @@ public class RecallFixture
     /// </summary>
     public async Task ExerciseEventProcessingAsync(RecallFixtureOptions recallFixtureOptions)
     {
-        var handler = new OrderHandler();
+        var handler = new OrderHandler().WithTimeout(recallFixtureOptions.EventProcessingHandlerTimeout);
 
         var serviceProvider = Guard.AgainstNull(recallFixtureOptions).Services
             .AddTransient<OrderHandler>()
-            .AddRecall()
+            .AddRecall(options =>
+            {
+                options.EventProcessing.AutoStart = false;
+            })
             .AddProjection("recall-fixture", builder =>
             {
                 builder.AddEventHandler(handler);
@@ -56,8 +59,6 @@ public class RecallFixture
         await eventStore.SaveAsync(orderStream).ConfigureAwait(false);
 
         var processor = serviceProvider.GetRequiredService<IEventProcessor>();
-
-        handler.WithTimeout(recallFixtureOptions.EventProcessingHandlerTimeout);
 
         await processor.StartAsync().ConfigureAwait(false);
 
@@ -105,6 +106,7 @@ public class RecallFixture
             .AddTransient<OrderHandler>()
             .AddRecall(options =>
             {
+                options.EventProcessing.AutoStart = false;
                 options.EventProcessing.ProjectionProcessorIdleDurations = [TimeSpan.FromMilliseconds(250)];
             })
             .AddProjection("recall-fixture-a", builder =>
@@ -332,7 +334,10 @@ public class RecallFixture
         var callCount = 0;
         var serviceProvider = Guard.AgainstNull(recallFixtureOptions.Services)
             .AddTransient<OrderHandler>()
-            .AddRecall()
+            .AddRecall(options =>
+            {
+                options.EventProcessing.AutoStart = false;
+            })
             .AddProjection("recall-fixture", builder =>
             {
                 builder.AddEventHandler((IEventHandlerContext<ItemAdded> context, CancellationToken _ = default) =>
@@ -406,7 +411,10 @@ public class RecallFixture
 
         var serviceProvider = Guard.AgainstNull(recallFixtureOptions).Services
             .AddTransient<OrderHandler>()
-            .AddRecall()
+            .AddRecall(options =>
+            {
+                options.EventProcessing.AutoStart = false;
+            })
             .AddProjection("recall-fixture", builder =>
             {
                 builder.AddEventHandler(async (IEventHandlerContext<ItemAdded> context) =>
@@ -568,7 +576,10 @@ public class RecallFixture
 
         var serviceProvider = Guard.AgainstNull(recallFixtureOptions.Services)
             .AddTransient<OrderHandler>()
-            .AddRecall()
+            .AddRecall(options =>
+            {
+                options.EventProcessing.AutoStart = false;
+            })
             .AddProjection("recall-fixture", builder =>
             {
                 builder.AddEventHandler(handler);
@@ -633,6 +644,7 @@ public class RecallFixture
         var serviceProvider = Guard.AgainstNull(recallFixtureOptions).Services
             .AddRecall(options =>
             {
+                options.EventProcessing.AutoStart = false;
                 options.EventProcessing.ImmediateConsistency.Enabled = true;
                 options.EventProcessing.ImmediateConsistency.IncludedProjections.Add("recall-fixture-immediate-success");
                 options.EventProcessing.ImmediateConsistency.IncludedProjections.Add("recall-fixture-immediate-failure");

@@ -22,8 +22,9 @@ public class OrderHandler : IEventHandler<ItemAdded>
         await Task.CompletedTask;
     }
 
-    public void WithTimeout(TimeSpan handlerTimeout)
+    public OrderHandler WithTimeout(TimeSpan handlerTimeout)
     {
         _timeOutDate = DateTime.Now.Add(handlerTimeout);
+        return this;
     }
 }

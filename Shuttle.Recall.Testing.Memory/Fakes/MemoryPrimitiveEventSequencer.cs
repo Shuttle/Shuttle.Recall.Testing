@@ -27,7 +27,7 @@ public class MemoryPrimitiveEventSequencer(IPrimitiveEventStore primitiveEventSt
         {
             result = true;
             sequenceNumber++;
-            primitiveEventJournal.PrimitiveEvent.SequenceNumber = sequenceNumber;
+            primitiveEventJournal.PrimitiveEvent.WithSequenceNumber(sequenceNumber);
         }
 
         return ValueTask.FromResult(result);

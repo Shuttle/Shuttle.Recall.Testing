@@ -37,7 +37,7 @@ public class PrimitiveEventStore : IPrimitiveEventStore
                 Store.Add(primitiveEventJournal.PrimitiveEvent.Id, []);
             }
 
-            primitiveEventJournal.PrimitiveEvent.SequenceNumber = _sequenceNumber++;
+            primitiveEventJournal.PrimitiveEvent.WithSequenceNumber(_sequenceNumber++);
 
             Store[primitiveEventJournal.PrimitiveEvent.Id].Add(primitiveEventJournal);
 
