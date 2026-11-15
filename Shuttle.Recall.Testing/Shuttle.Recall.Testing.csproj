@@ -9,12 +9,12 @@
   <ItemGroup>
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="Shuttle.Recall" Version="23.0.2" />
+    <PackageReference Include="Shuttle.Recall" Version="23.1.0" />
   </ItemGroup>
 
   <PropertyGroup>
     <Description>Contains base fixtures to verify Shuttle.Recall `IEventStore` and `IEventProcessor` implementations.</Description>
-    <Version>23.0.2</Version>
+    <Version>23.1.0</Version>
     <PackageProjectUrl>https://github.com/Shuttle/Shuttle.Recall.Testing</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Shuttle/Shuttle.Recall.Testing.git</RepositoryUrl>
     <PackageTags></PackageTags>
