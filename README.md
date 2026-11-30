@@ -1,5 +1,7 @@
 # Shuttle.Recall.Testing
 
+> **This repository has been archived.** Its source has been merged into the [Shuttle.Recall](https://github.com/Shuttle/Shuttle.Recall) mono-repo and is no longer maintained here.
+
 Contains `RecallFixture`, a base class of scripted test scenarios for verifying a custom `Shuttle.Recall` storage/event-processing implementation — i.e. your own implementations of `IPrimitiveEventRepository`, `IPrimitiveEventSequencer`, and `IProjectionEventService`.
 
 ## Installation
